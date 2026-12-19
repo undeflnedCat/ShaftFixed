@@ -103,14 +103,14 @@ public class GestureBinding: HitTestTarget {
         } else if event is PointerUpEvent || event is PointerCancelEvent
             || event is PointerPanZoomEndEvent
         {
-            hitTestResult = hitTests.removeValue(forKey: event.pointer)!
+            hitTestResult = hitTests.removeValue(forKey: event.pointer)
         } else if event.down || event is PointerPanZoomUpdateEvent {
             // Because events that occur with the pointer down (like
             // [PointerMoveEvent]s) should be dispatched to the same place that
             // their initial PointerDownEvent was, we want to re-use the path we
             // found when the pointer went down, rather than do hit detection
             // each time we get such an event.
-            hitTestResult = hitTests[event.pointer]!
+            hitTestResult = hitTests[event.pointer]
         }
         if hitTestResult !== nil || event is PointerAddedEvent || event is PointerRemovedEvent {
             dispatchEvent(event, hitTestResult: hitTestResult)
